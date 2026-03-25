@@ -115,6 +115,7 @@ class EclipsesWnd(commonwnd.CommonWnd):
             mtexts.txts['Type'],
             mtexts.txts['Longitude'],
             mtexts.txts['Dodecatemorion'],
+            mtexts.txts['Declination'],
         )
         self.colw = tuple([self.CELL_WIDTH] * len(self.cols))
         self.chart = chrt
@@ -138,6 +139,11 @@ class EclipsesWnd(commonwnd.CommonWnd):
         # 여기선 직접 포맷만 담당(계산은 eclipses._dodek_from_ecliptic에서 수행)
         dms = u"%d%s%02d'%02d\"" % (d, self.deg_symbol, m, s)
         return dms, self.signs[sign_idx]
+
+    def _decl_text(self, degfloat):
+        d, m, s = util.decToDeg(degfloat)
+        sign = u'-' if degfloat < 0.0 else u''
+        return sign + (str(d)).rjust(2) + self.deg_symbol + (str(m)).zfill(2) + "'" + (str(s)).zfill(2) + '"'
 
     def _text(self, draw, xy, s, bold=False, font=None, fill=(0,0,0)):
         """
@@ -246,12 +252,9 @@ class EclipsesWnd(commonwnd.CommonWnd):
         draw = ImageDraw.Draw(img)
         BOR = commonwnd.CommonWnd.BORDER
 
-        # 테두리 박스
-        draw.rectangle(((BOR, BOR),(BOR+self.TABLE_WIDTH, BOR+self.TABLE_HEIGHT)), outline=tableclr, fill=self.bkgclr)
+        # 배경만 채우고 외곽 사각형은 그리지 않음
+        draw.rectangle(((BOR, BOR),(BOR+self.TABLE_WIDTH, BOR+self.TABLE_HEIGHT)), outline=None, fill=self.bkgclr)
 
-        # 헤더 바
-        draw.rectangle(((BOR+self.SMALL_CELL_WIDTH, BOR),(BOR+self.TABLE_WIDTH, BOR+self.TITLE_HEIGHT)),
-                    outline=None, fill=self.bkgclr)  # 헤더 내부 세로선 제거
         # 헤더 텍스트
         x = BOR + self.SMALL_CELL_WIDTH
         for i, head in enumerate(self.cols):
@@ -260,24 +263,38 @@ class EclipsesWnd(commonwnd.CommonWnd):
             draw.text((x + (self.colw[i]-w)//2, cy), head, fill=txtclr, font=self.fntText)
             x += self.colw[i]
 
-        # 헤더 하단 라인
+        # 헤더/외곽선
         y = BOR + self.TITLE_HEIGHT
-        draw.line((BOR, y, BOR+self.TABLE_WIDTH, y), fill=tableclr)
+        left_num_x = BOR
+        left_sep_x = BOR + self.SMALL_CELL_WIDTH
+        right_x = BOR + self.TABLE_WIDTH
 
-        # (복원) 상단 가로선 + 우측 세로 테두리
-        draw.line((BOR, BOR, BOR+self.TABLE_WIDTH, BOR), fill=tableclr)
-        draw.line((BOR+self.TABLE_WIDTH, BOR, BOR+self.TABLE_WIDTH, BOR+self.TABLE_HEIGHT), fill=tableclr)
+        # 헤더 행의 왼쪽 구분선(번호칸 오른쪽)
+        draw.line((left_sep_x, BOR, left_sep_x, BOR + self.TITLE_HEIGHT), fill=tableclr)
+        # 맨 위 가로선: Date ~ Declination 구간만
+        draw.line((left_sep_x, BOR, right_x, BOR), fill=tableclr)
+        # 헤더 맨 오른쪽 세로선
+        draw.line((right_x, BOR, right_x, BOR + self.TITLE_HEIGHT), fill=tableclr)
+        # 헤더 하단선
+        draw.line((BOR, y, right_x, y), fill=tableclr)
 
-        # (NEW) 세로선: 번호칸 제외, 헤더 아래부터 표 하단까지
-        x = BOR + self.SMALL_CELL_WIDTH
-        xpos = [x]
-        for w in self.colw[:-1]:
-            x += w
-            xpos.append(x)
+        # 본문 세로선들: 헤더 제외
         y0 = y + self.SPACE_TITLEY
         y1 = BOR + self.TABLE_HEIGHT
-        for xv in xpos:
-            draw.line((xv, y0, xv, y1), fill=tableclr)
+
+        # 순번 왼쪽 세로선
+        draw.line((left_num_x, y0, left_num_x, y1), fill=tableclr)
+        # 순번/Date 경계
+        draw.line((left_sep_x, y0, left_sep_x, y1), fill=tableclr)
+
+        # 내부 컬럼 경계선들
+        x = left_sep_x
+        for w in self.colw[:-1]:
+            x += w
+            draw.line((x, y0, x, y1), fill=tableclr)
+
+        # 맨 오른쪽 세로선
+        draw.line((right_x, y0, right_x, y1), fill=tableclr)
 
         # 데이터 행
         y += self.SPACE_TITLEY
@@ -401,6 +418,19 @@ class EclipsesWnd(commonwnd.CommonWnd):
                        fill=txtclr)
 
             colx += self.colw[3]
+
+            # 5) Declination — 일식은 태양 적위, 월식은 달 적위
+            decl_txt = self._decl_text(ev.decl)
+            num_font      = getattr(self, 'fntAscii', self.fntText)
+            bold_num_font = getattr(self, 'fntAsciiBold', num_font)
+            draw_num_font = bold_num_font if ev.bold else num_font
+            w_decl, h_decl = draw.textsize(decl_txt, draw_num_font)
+            draw.text(
+                (colx + (self.colw[4]-w_decl)//2, rowy + (self.LINE_HEIGHT-h_decl)//2),
+                decl_txt,
+                fill=txtclr,
+                font=draw_num_font
+            )
 
             # 행 구분 라인
             draw.line((BOR, rowy + self.LINE_HEIGHT, BOR+self.TABLE_WIDTH, rowy + self.LINE_HEIGHT), fill=tableclr)

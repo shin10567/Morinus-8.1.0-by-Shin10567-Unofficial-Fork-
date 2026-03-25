@@ -1,4 +1,4 @@
-## [9.6.1] Updated Version from 8.1.0 
+## [9.6.2] Updated Version from 8.1.0 
 
 ### Fixed / Safeguards
 - Firdaria: disabled for BC-era charts to prevent wrong results/crashes.
@@ -271,4 +271,6 @@
 - PDs in Chart bug fix
 #### 9.6.1
 - Eclipses bug fix
+#### 9.6.2
+- Eclipses now shows declination
 

@@ -199,6 +199,14 @@ def _moon_geo_ecl_equ(jdut):
     return lon, lat, decl
 
 
+def _sun_geo_ecl_equ(jdut):
+    # 황도 경도/위도
+    lon, lat, _ = _calc3(jdut, astrology.SE_SUN, SEFLG)
+    # 적위
+    _ra, decl, _ = _calc3(jdut, astrology.SE_SUN, SEFLG | astrology.SEFLG_EQUATORIAL)
+    return lon, lat, decl
+
+
 def _unify_when_glob_result(res):
     """
     어떤 빌드든 (retflag, tret)을 뽑아낸다.
@@ -450,7 +458,8 @@ def _solar_fallback(jd_from, jd_to):
         if abs(_dlon_m_minus_s(best_t)) > 1.5:
             continue
 
-        elon, elat, decl = _moon_geo_ecl_equ(best_t)
+        elon, elat, _ = _moon_geo_ecl_equ(best_t)
+        _slon, _slat, decl = _sun_geo_ecl_equ(best_t)
         Ld, s2, d2, m2, s2sec = _dodek_from_ecliptic(elon)
         ev = EclipseEvent()
         ev.jdut = best_t

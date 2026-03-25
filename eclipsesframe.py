@@ -7,7 +7,7 @@ class EclipsesFrame(wx.Frame):
     def __init__(self, parent, title, horoscope, options):
         wx.Frame.__init__(self, parent, -1,
                           u"%s" % (mtexts.menutxts.get('Eclipses', u'Eclipses')),
-                          wx.DefaultPosition, wx.Size(720, 380))
+                          wx.DefaultPosition, wx.Size(870, 380))
         self.fpathimgs = u""
         self.horoscope = horoscope
         self.options   = options
