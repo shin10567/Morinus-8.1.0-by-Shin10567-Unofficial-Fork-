@@ -273,4 +273,5 @@
 - Eclipses bug fix
 #### 9.6.2
 - Eclipses now shows declination
-
+#### 9.6.3
+- Hour lords, Decennials, Fixed star directions fix

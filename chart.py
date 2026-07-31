@@ -153,8 +153,8 @@ class Time:
 			
 		if self.zt == Time.ZONE:  # 표준시
 			tz_hours = (1 if self.plus else -1) * (self.zh + self.zm/60.0) + (1.0 if self.daylightsaving else 0.0)
-		elif self.zt == Time.GREENWICH:  # GMT
-			tz_hours = 0.0
+		elif self.zt == Time.GREENWICH:  # GMT 입력이어도 시주는 관측지의 현지 태양일 기준
+			tz_hours = place.lon / 15.0
 		elif self.zt == Time.LOCALMEAN:  # LMT
 			tz_hours = place.lon / 15.0
 		else:  # Time.LOCALAPPARENT (LAT = LMT + 방정시)

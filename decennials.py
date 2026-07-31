@@ -44,11 +44,23 @@ def _seven_classicals():
             astrology.SE_SUN, astrology.SE_VENUS, astrology.SE_MERCURY, astrology.SE_MOON]
 
 def _is_diurnal(chart):
-    try:
-        return bool(chart.isAboveHorizonWithOrb())
-    except Exception:
-        return True
+    """
+    시주와 동일한 태양 중심·기하학적 지평선 기준을 사용한다.
+    주야 오브 설정은 적용하지 않는다.
+    """
+    ph = getattr(getattr(chart, 'time', None), 'ph', None)
 
+    if ph is None:
+        chart.time.calcPHs(chart.place)
+        ph = chart.time.ph
+
+    if ph is None or ph.daytime is None:
+        raise RuntimeError(
+            'Unable to determine exact day/night sect'
+        )
+
+    return bool(ph.daytime)
+    
 def _planet_order(chart, options):
     pairs = []
     for p in _seven_classicals():
