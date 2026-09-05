@@ -1,4 +1,4 @@
-## [9.6.3] Updated Version from 8.1.0 
+## [9.6.4] Updated Version from 8.1.0 
 
 ### Fixed / Safeguards
 - Firdaria: disabled for BC-era charts to prevent wrong results/crashes.
@@ -275,3 +275,5 @@
 - Eclipses now shows declination
 #### 9.6.3
 - Hour lords, Decennials, Fixed star directions fix
+#### 9.6.4
+- Fix save error, add PNG saving
