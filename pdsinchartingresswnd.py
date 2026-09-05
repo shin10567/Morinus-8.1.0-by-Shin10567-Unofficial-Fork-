@@ -56,7 +56,8 @@ class PDsInChartIngressWnd(wx.Window):
 
     def onSaveAsBitmap(self, event):
         name = self.chartRadix.name+mtexts.txts['PDsInChart']
-        dlg = wx.FileDialog(self, mtexts.txts['SaveAsBmp'], '', name, mtexts.txts['BMPFiles'], wx.FD_SAVE)
+        filetypes = mtexts.txts['BMPFiles'] + '|' + mtexts.txts['PNGFiles']
+        dlg = wx.FileDialog(self, mtexts.txts['SaveAsBmp'], '', name, filetypes, wx.FD_SAVE)
         if os.path.isdir(self.mainfr.fpathimgs):
             dlg.SetDirectory(self.mainfr.fpathimgs)
         else:
@@ -65,8 +66,14 @@ class PDsInChartIngressWnd(wx.Window):
         if (dlg.ShowModal() == wx.ID_OK):
             dpath = dlg.GetDirectory()
             fpath = dlg.GetPath()
-            if (not fpath.endswith(u'.bmp')):
-                fpath+=u'.bmp'
+            if dlg.GetFilterIndex() == 1:
+                if not fpath.lower().endswith(u'.png'):
+                    fpath += u'.png'
+                bitmaptype = wx.BITMAP_TYPE_PNG
+            else:
+                if not fpath.lower().endswith(u'.bmp'):
+                    fpath += u'.bmp'
+                bitmaptype = wx.BITMAP_TYPE_BMP
             #Check if fpath already exists!?
             if (os.path.isfile(fpath)):
                 dlgm = wx.MessageDialog(self, mtexts.txts['FileExists'], mtexts.txts['Message'], wx.YES_NO|wx.YES_DEFAULT|wx.ICON_QUESTION)
@@ -77,7 +84,7 @@ class PDsInChartIngressWnd(wx.Window):
                 dlgm.Destroy()
 
             self.mainfr.fpathimgs = dpath
-            self.buffer.SaveFile(fpath, wx.BITMAP_TYPE_BMP)
+            self.buffer.SaveFile(fpath, bitmaptype)
 
         dlg.Destroy()
 

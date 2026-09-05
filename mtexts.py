@@ -192,7 +192,8 @@ menutxtseng.update({
 	'HEMHelpDoc':'Opens the help.',
 	'HEMAboutDoc':'Shows information about the program.',
 })
-
+menutxtseng.setdefault('HMSaveAsPNG', 'Save as PNG\tCtrl+P')
+menutxtseng.setdefault('HMSaveAsPNGDoc', 'Saves the horoscope as a PNG image')
 
 txtseng = {'SectLight':'Sect Light',
 'HelpDegree':'Must be between 0 and 29',
@@ -445,7 +446,8 @@ txtseng.setdefault('RemovedExceptLoF', u'All parts except Fortuna were removed.'
 txtseng.setdefault('NoPartsToRemove',  u'No parts to remove! (Fortuna is kept.)')
 txtseng.setdefault('Minutes', 'Minutes')
 txtseng.setdefault('MagAbbr', u'Magnitude')
-
+txtseng.setdefault('PNGFiles', 'PNG Files (*.png)|*.png')
+txtseng.setdefault('SaveAsPNG', 'Save as PNG')
 
 
 menutxtshun = {'MHoroscope':u'&Horoszkóp', 'HMNew':u'&Új\tCtrl+U', 'HMNewDoc':u'Új horoszkóp készítése', 'HMData':u'&Adatok\tCtrl+A', 
@@ -553,7 +555,8 @@ menutxtshun = {'MHoroscope':u'&Horoszkóp', 'HMNew':u'&Új\tCtrl+U', 'HMNewDoc':
 'HEMAbout':u'&A programról\tAlt+A', 'HEMAboutDoc':u'Információ a programról'}
 menutxtshun.setdefault('TMEclipses', u'Nap-/Holdfogyatkozások\tCtrl+6')
 menutxtshun.setdefault('TMEclipsesDoc', u'Fogyatkozások a képlet dátuma körül.')
-
+menutxtshun.setdefault('HMSaveAsPNG', u'Mentés PNG-ként\tCtrl+P')
+menutxtshun.setdefault('HMSaveAsPNGDoc', u'Horoszkóp mentése PNG-képként')
 
 txtshun = {'HelpDegree':u'0 és 29 között kell lennie',
 'DDCharts': 'Diagramok rajzolása',
@@ -813,7 +816,8 @@ txtshun.setdefault('RemovedExceptLoF', u'A Szerencsekerék kivételével minden 
 txtshun.setdefault('NoPartsToRemove',  u'Nincs törölhető pont (a Szerencsekerék megmarad).')
 txtshun.setdefault('Minutes', u'Percek')
 txtshun.setdefault('MagAbbr', u'Magnitúdó')
-
+txtshun.setdefault('PNGFiles', u'PNG Fájlok (*.png)|*.png')
+txtshun.setdefault('SaveAsPNG', u'Mentés PNG-ként')
 
 menutxtsrus = {'MHoroscope':u'&Гороскоп', 'HMNew':u'&Новый\tCtrl+N', 'HMNewDoc':u'Построить новый гороскоп', 'HMData':u'&Данные\tCtrl+D', 
 'HMDataDoc':u'Открыть гороскоп из базы',
@@ -921,7 +925,8 @@ menutxtsrus = {'MHoroscope':u'&Гороскоп', 'HMNew':u'&Новый\tCtrl+N'
 'HEMAbout':u'&О программе\tAlt+A', 'HEMAboutDoc':u'Инфо о программе'}
 menutxtsrus.setdefault('TMEclipses', u'Затмения\tCtrl+6')
 menutxtsrus.setdefault('TMEclipsesDoc', u'Показать затмения около даты карты.')
-
+menutxtsrus.setdefault('HMSaveAsPNG', u'Сохранить как PNG\tCtrl+P')
+menutxtsrus.setdefault('HMSaveAsPNGDoc', u'Сохранить гороскоп как PNG-изображение')
 
 txtsrus = {'HelpDegree':u'Значение должно быть в интервале от 0 до 29',
 'DDCharts': 'Построить карты',
@@ -1178,7 +1183,8 @@ txtsrus.setdefault('RemovedExceptLoF', u'Удалены все жребии, к�
 txtsrus.setdefault('NoPartsToRemove',  u'Нет жребиев для удаления (Жребий Фортуны сохраняется).')
 txtsrus.setdefault('Minutes', u'Минуты')
 txtsrus.setdefault('MagAbbr', u'Звёздная величина')
-
+txtsrus.setdefault('PNGFiles', u'Файлы PNG (*.png)|*.png')
+txtsrus.setdefault('SaveAsPNG', u'Сохранить как PNG')
 
 
 menutxtsesp = {'MHoroscope':u'&Horóscopo', 'HMNew':u'&Nuevo\tCtrl+N', 'HMNewDoc':u'Crear una Nuevo Horóscopo', 'HMData':u'&Datos\tCtrl+D', 
@@ -1288,6 +1294,8 @@ menutxtsesp = {'MHoroscope':u'&Horóscopo', 'HMNew':u'&Nuevo\tCtrl+N', 'HMNewDoc
 menutxtsesp.setdefault('TMEclipses', u'Eclipses\tCtrl+6')
 menutxtsesp.setdefault('TMEclipsesDoc', u'Mostrar eclipses alrededor de la fecha de la carta.')
 
+menutxtsesp.setdefault('HMSaveAsPNG', u'Guardar como PNG\tCtrl+P')
+menutxtsesp.setdefault('HMSaveAsPNGDoc', u'Guardar el horóscopo como imagen PNG')
 
 txtsesp = {'HelpDegree':u'Debe ser entre 0 y 29',
 'DDCharts': 'Dibujar cartas',
@@ -1540,7 +1548,8 @@ txtsesp.setdefault('RemovedExceptLoF', u'Se eliminaron todas las partes excepto 
 txtsesp.setdefault('NoPartsToRemove',  u'No hay partes para eliminar (se mantiene la Parte de Fortuna).')
 txtsesp.setdefault('Minutes', u'Minutos')
 txtsesp.setdefault('MagAbbr', u'Magnitud')
-
+txtsesp.setdefault('PNGFiles', u'Archivos PNG (*.png)|*.png')
+txtsesp.setdefault('SaveAsPNG', u'Guardar como PNG')
 
 
 menutxtsita = {'MHoroscope':u'&Oroscopo',
@@ -1651,7 +1660,8 @@ menutxtsita = {'MHoroscope':u'&Oroscopo',
 'HEMAbout':u'&Informazioni\tAlt+I', 'HEMAboutDoc':u'Info sul programma'}
 menutxtsita.setdefault('TMEclipses', u'Eclissi\tCtrl+6')
 menutxtsita.setdefault('TMEclipsesDoc', u'Mostra le eclissi attorno alla data della carta.')
-
+menutxtsita.setdefault('HMSaveAsPNG', u'Salva come PNG\tCtrl+P')
+menutxtsita.setdefault('HMSaveAsPNGDoc', u"Salva l'oroscopo come immagine PNG")
 
 txtsita = {'HelpDegree':u'Valore tra 0 e 29',
 'DDCharts': 'Disegnare carte',
@@ -1911,7 +1921,8 @@ txtsita.setdefault('RemovedExceptLoF', u'Sono state rimosse tutte le parti trann
 txtsita.setdefault('NoPartsToRemove',  u'Nessuna parte da rimuovere (la Parte di Fortuna è mantenuta).')
 txtsita.setdefault('Minutes', u'Minuti')
 txtsita.setdefault('MagAbbr', u'Magnitudine')
-
+txtsita.setdefault('PNGFiles', u'File PNG (*.png)|*.png')
+txtsita.setdefault('SaveAsPNG', u'Salva come PNG')
 
 
 menutxtsfre = {'MHoroscope':u'&Thème', 'HMNew':u'&Nouveau\tCtrl+N', 'HMNewDoc':u'Créer un nouveau thème', 'HMData':u'&Données\tCtrl+D', 
@@ -2020,7 +2031,8 @@ menutxtsfre = {'MHoroscope':u'&Thème', 'HMNew':u'&Nouveau\tCtrl+N', 'HMNewDoc':
 'HEMAbout':u'&A propos\tAlt+A', 'HEMAboutDoc':u'Infos à propos du programme'}
 menutxtsfre.setdefault('TMEclipses', u'Éclipses\tCtrl+6')
 menutxtsfre.setdefault('TMEclipsesDoc', u'Afficher les éclipses autour de la date du thème.')
-
+menutxtsfre.setdefault('HMSaveAsPNG', u'Enregistrer au format PNG\tCtrl+P')
+menutxtsfre.setdefault('HMSaveAsPNGDoc', u'Enregistrer le thème au format image PNG')
 
 txtsfre = {'HelpDegree':u'Compris entre 0 et 29',
 'DDCharts': 'Tracer des cartes',
@@ -2271,7 +2283,8 @@ txtsfre.setdefault('RemovedExceptLoF', u'Toutes les parts sauf la Part de Fortun
 txtsfre.setdefault('NoPartsToRemove',  u'Aucune part à supprimer (la Part de Fortune est conservée).')
 txtsfre.setdefault('Minutes', u'Minutes')
 txtsfre.setdefault('MagAbbr', u'Magnitude')
-
+txtsfre.setdefault('PNGFiles', u'Fichiers PNG (*.png)|*.png')
+txtsfre.setdefault('SaveAsPNG', u'Enregistrer au format PNG')
 
 
 menutxtschs = {'MHoroscope':'(&H)星盘',
@@ -2379,7 +2392,8 @@ menutxtschs = {'MHoroscope':'(&H)星盘',
 'HEMAbout':'(&A)关于\tAlt+A', 'HEMAboutDoc':'关于程序的信息'}
 menutxtschs.setdefault('TMEclipses', u'日月食\tCtrl+6')
 menutxtschs.setdefault('TMEclipsesDoc', u'以表格显示星盘日期前后一年的日/月食')
-
+menutxtschs.setdefault('HMSaveAsPNG', u'保存为 PNG\tCtrl+P')
+menutxtschs.setdefault('HMSaveAsPNGDoc', u'保存星盘为 PNG 图像')
 
 menutxtscht = {'MHoroscope':'(&H)星盤',
 'HMNew':'(&N)新建\tCtrl+N', 'HMNewDoc':'創建一個新的星盤',
@@ -2486,6 +2500,9 @@ menutxtscht = {'MHoroscope':'(&H)星盤',
 'HEMAbout':'(&A)關於\tAlt+A', 'HEMAboutDoc':'關於程序的信息'}
 menutxtscht.setdefault('TMEclipses', u'日月食\tCtrl+6')
 menutxtscht.setdefault('TMEclipsesDoc', u'以表格顯示星盤日期前後一年的日/月食')
+menutxtscht.setdefault('HMSaveAsPNG', u'保存為 PNG\tCtrl+P')
+menutxtscht.setdefault('HMSaveAsPNGDoc', u'保存星盤為 PNG 圖像')
+
 
 txtschs = {'HelpDegree':u'必须在 0 和 29 之间',
 'DDCharts': '绘制星盘',
@@ -2740,6 +2757,8 @@ txtschs.setdefault('RemovedExceptLoF', u'已删除除福点外的所有点。')
 txtschs.setdefault('NoPartsToRemove',  u'没有可删除的点（保留福点）。')
 txtschs.setdefault('Minutes', u'分钟')
 txtschs.setdefault('MagAbbr', u'星等')
+txtschs.setdefault('PNGFiles', u'PNG 文件 (*.png)|*.png')
+txtschs.setdefault('SaveAsPNG', u'保存为 PNG')
 
 txtscht = {'HelpDegree':u'必須在 0 和 29 之間',
 'DDCharts': '繪製星盤',
@@ -3019,7 +3038,8 @@ txtscht.setdefault('RemovedExceptLoF', u'已刪除除福點外的所有點。')
 txtscht.setdefault('NoPartsToRemove',  u'沒有可刪除的點（保留福點）。')
 txtscht.setdefault('Minutes', u'分鐘')
 txtscht.setdefault('MagAbbr', u'星等')
-
+txtscht.setdefault('PNGFiles', u'PNG 文件 (*.png)|*.png')
+txtscht.setdefault('SaveAsPNG', u'保存為 PNG')
 
 menutxtsko = {'MHoroscope':u'천궁도',
 'HMNew':u'새 천궁도\tCtrl+N', 'HMNewDoc':u'새 천궁도를 만듭니다.',
@@ -3030,6 +3050,7 @@ menutxtsko = {'MHoroscope':u'천궁도',
 'HMLoad':u'불러오기\tCtrl+L', 'HMLoadDoc':u'이미 존재하는 천궁도를 불러옵니다.',
 'HMSave':u'천궁도 저장하기\tCtrl+S', 'HMSaveDoc':u'천궁도를 저장합니다.',
 'HMSaveAsBmp':u'비트맵으로 저장하기\tCtrl+B', 'HMSaveAsBmpDoc':u'천궁도를 비트맵으로 저장합니다.',
+'HMSaveAsPNG':u'PNG로 저장하기', 'HMSaveAsPNGDoc':u'천궁도를 PNG 이미지로 저장합니다.',
 'HMSynastry':u'시너스트리\tCtrl+Y', 'HMSynastryDoc':u'차트를 불러옵니다.',
 'HMFindTime':u'시간과 장소 찾기\tCtrl+F', 'HMFindTimeDoc':u'행성과 감응점의 위치로 시간과 장소를 찾습니다.',
 'HMEphemeris':u'천문력\tCtrl+E', 'HMEphemerisDoc':u'그래프로 표현한 천문력입니다.',
@@ -3127,6 +3148,10 @@ menutxtsko = {'MHoroscope':u'천궁도',
 menutxtsko.setdefault('TMEclipses', u'일월식\tCtrl+6')
 menutxtsko.setdefault('TMEclipsesDoc', u'일식과 월식을 표로 보여줍니다.')
 
+menutxtsko.setdefault('HMSaveAsPNG', u'PNG로 저장하기\tCtrl+P')
+menutxtsko.setdefault('HMSaveAsPNGDoc', u'천궁도를 PNG 이미지로 저장합니다.')
+
+
 txtsko = {'HelpDegree':u'0에서 29 사이여야 합니다.',
 'DDCharts': '차트 그리기',
 'DCharts': '특수 차트','HourLord':u'시주',
@@ -3170,8 +3195,10 @@ txtsko = {'HelpDegree':u'0에서 29 사이여야 합니다.',
 'HelpNotes':u'천궁도에 대한 메모',
 'HORFiles':u'천궁도 파일(*.hor)|*.hor',
 'BMPFiles':u'BMP 파일(*.bmp)|*.bmp',
+'PNGFiles':u'PNG 파일(*.png)|*.png',
 'SaveTable':u'표를 비트맵으로 저장하기',
 'SaveAsBmp':u'비트맵으로 저장하기',
+'SaveAsPNG':u'PNG로 저장하기',
 'SaveAsText':u'텍스트로 저장하기',
 'SavePDs':u'프라이머리 디렉션을 텍스트로 저장하기',
 'InvalidDate':u'잘못된 날짜입니다!',
@@ -3433,6 +3460,8 @@ txtsko.setdefault('RemovedExceptLoF', u'포르투나를 제외한 모든 랏을 
 txtsko.setdefault('NoPartsToRemove',  u'삭제할 랏(아라빅 파츠)이 없습니다! (포르투나는 유지됩니다.)')
 txtsko.setdefault('Minutes', u'분')
 txtsko.setdefault('MagAbbr', u'광도')
+txtsko.setdefault('PNGFiles', u'PNG 파일(*.png)|*.png')
+txtsko.setdefault('SaveAsPNG', u'PNG로 저장하기')
 
 
 licensetxteng = 'Morinus, Astrology program\n\

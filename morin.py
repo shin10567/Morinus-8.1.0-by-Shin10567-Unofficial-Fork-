@@ -263,6 +263,7 @@ class MFrame(wx.Frame):
 		# --- Options submenu headers ---
 		# --- New submenu headers ---
 		self.ID_SaveMenu            = 5006  # Horoscope > Save group
+		self.ID_SaveAsPNG           = 5007
 		self.ID_ArabicPartsOptMenu  = 5011  # Options > ArabicParts (Fortuna+Arabic Parts)
 		self.ID_PrimaryDirsOptMenu  = 5012  # Options > PrimaryDirs (Dirs+Keys+PDs in Chart)
 		self.ID_TimeLordsOptMenu    = 5013  # Options > TimeLords (Profections+Firdaria)
@@ -307,6 +308,7 @@ class MFrame(wx.Frame):
 		self.hsave = wx.Menu()
 		self.hsave.Append(self.ID_Save,          mtexts.menutxts['HMSave'],       mtexts.menutxts['HMSaveDoc'])
 		self.hsave.Append(self.ID_SaveAsBitmap,  mtexts.menutxts['HMSaveAsBmp'],  mtexts.menutxts['HMSaveAsBmpDoc'])
+		self.hsave.Append(self.ID_SaveAsPNG,      mtexts.menutxts.get('HMSaveAsPNG', u'Save as PNG'), mtexts.menutxts.get('HMSaveAsPNGDoc', u'Saves the horoscope as PNG'))
 		self.mhoros.Append(self.ID_SaveMenu, mtexts.txts['Save'], self.hsave)
 
 		self.mhoros.Append(self.ID_Synastry, mtexts.menutxts['HMSynastry'], mtexts.menutxts['HMSynastryDoc'])
@@ -521,6 +523,7 @@ class MFrame(wx.Frame):
 # ###########################################
 		self.Bind(wx.EVT_MENU, self.onSave, id=self.ID_Save)
 		self.Bind(wx.EVT_MENU, self.onSaveAsBitmap, id=self.ID_SaveAsBitmap)
+		self.Bind(wx.EVT_MENU, self.onSaveAsPNG, id=self.ID_SaveAsPNG)
 		self.Bind(wx.EVT_MENU, self.onSynastry, id=self.ID_Synastry)
 		self.Bind(wx.EVT_MENU, self.onFindTime, id=self.ID_FindTime)
 		self.Bind(wx.EVT_MENU, self.onEphemeris, id=self.ID_Ephemeris)
@@ -943,34 +946,35 @@ class MFrame(wx.Frame):
 		chrt = None
 
 		try:
-			f = open(fpath, 'rb')		
-			name = pickle.load(f)
-			male = pickle.load(f)
-			htype = pickle.load(f)
-			bc = pickle.load(f)
-			year = pickle.load(f)
-			month = pickle.load(f)
-			day = pickle.load(f)
-			hour = pickle.load(f)
-			minute = pickle.load(f)
-			second = pickle.load(f)
-			cal = pickle.load(f)
-			zt = pickle.load(f)
-			plus = pickle.load(f)
-			zh = pickle.load(f)
-			zm = pickle.load(f)
-			daylightsaving = pickle.load(f)
-			place = pickle.load(f)
-			deglon = pickle.load(f)
-			minlon = pickle.load(f)
-			seclon = pickle.load(f)
-			east = pickle.load(f)
-			deglat = pickle.load(f)
-			minlat = pickle.load(f)
-			seclat = pickle.load(f)
-			north = pickle.load(f)
-			altitude = pickle.load(f)
-			notes = pickle.load(f)
+			f = open(fpath, 'rb')
+			unpickler = pickle.Unpickler(f)
+			name = unpickler.load()
+			male = unpickler.load()
+			htype = unpickler.load()
+			bc = unpickler.load()
+			year = unpickler.load()
+			month = unpickler.load()
+			day = unpickler.load()
+			hour = unpickler.load()
+			minute = unpickler.load()
+			second = unpickler.load()
+			cal = unpickler.load()
+			zt = unpickler.load()
+			plus = unpickler.load()
+			zh = unpickler.load()
+			zm = unpickler.load()
+			daylightsaving = unpickler.load()
+			place = unpickler.load()
+			deglon = unpickler.load()
+			minlon = unpickler.load()
+			seclon = unpickler.load()
+			east = unpickler.load()
+			deglat = unpickler.load()
+			minlat = unpickler.load()
+			seclat = unpickler.load()
+			north = unpickler.load()
+			altitude = unpickler.load()
+			notes = unpickler.load()
 			f.close()
 
 			if (not self.splash) and (not dontclose):
@@ -1015,38 +1019,36 @@ class MFrame(wx.Frame):
 					dlgm.Destroy()#
 					return
 				dlgm.Destroy()#
-			
 			try:
 				with open(fpath, 'wb') as f:
 					import pickle
-					p = pickle.Pickler(f, 2)
-					p.dump(self.horoscope.name)
-					p.dump(self.horoscope.male)
-					p.dump(self.horoscope.htype)
-					p.dump(self.horoscope.time.bc)
-					p.dump(self.horoscope.time.origyear)
-					p.dump(self.horoscope.time.origmonth)
-					p.dump(self.horoscope.time.origday)
-					p.dump(self.horoscope.time.hour)
-					p.dump(self.horoscope.time.minute)
-					p.dump(self.horoscope.time.second)
-					p.dump(self.horoscope.time.cal)
-					p.dump(self.horoscope.time.zt)
-					p.dump(self.horoscope.time.plus)
-					p.dump(self.horoscope.time.zh)
-					p.dump(self.horoscope.time.zm)
-					p.dump(self.horoscope.time.daylightsaving)
-					p.dump(self.horoscope.place.place)
-					p.dump(self.horoscope.place.deglon)
-					p.dump(self.horoscope.place.minlon)
-					p.dump(self.horoscope.place.seclon)
-					p.dump(self.horoscope.place.east)
-					p.dump(self.horoscope.place.deglat)
-					p.dump(self.horoscope.place.minlat)
-					p.dump(self.horoscope.place.seclat)
-					p.dump(self.horoscope.place.north)
-					p.dump(self.horoscope.place.altitude)
-					p.dump(self.horoscope.notes)
+					pickle.dump(self.horoscope.name, f, 2)
+					pickle.dump(self.horoscope.male, f, 2)
+					pickle.dump(self.horoscope.htype, f, 2)
+					pickle.dump(self.horoscope.time.bc, f, 2)
+					pickle.dump(self.horoscope.time.origyear, f, 2)
+					pickle.dump(self.horoscope.time.origmonth, f, 2)
+					pickle.dump(self.horoscope.time.origday, f, 2)
+					pickle.dump(self.horoscope.time.hour, f, 2)
+					pickle.dump(self.horoscope.time.minute, f, 2)
+					pickle.dump(self.horoscope.time.second, f, 2)
+					pickle.dump(self.horoscope.time.cal, f, 2)
+					pickle.dump(self.horoscope.time.zt, f, 2)
+					pickle.dump(self.horoscope.time.plus, f, 2)
+					pickle.dump(self.horoscope.time.zh, f, 2)
+					pickle.dump(self.horoscope.time.zm, f, 2)
+					pickle.dump(self.horoscope.time.daylightsaving, f, 2)
+					pickle.dump(self.horoscope.place.place, f, 2)
+					pickle.dump(self.horoscope.place.deglon, f, 2)
+					pickle.dump(self.horoscope.place.minlon, f, 2)
+					pickle.dump(self.horoscope.place.seclon, f, 2)
+					pickle.dump(self.horoscope.place.east, f, 2)
+					pickle.dump(self.horoscope.place.deglat, f, 2)
+					pickle.dump(self.horoscope.place.minlat, f, 2)
+					pickle.dump(self.horoscope.place.seclat, f, 2)
+					pickle.dump(self.horoscope.place.north, f, 2)
+					pickle.dump(self.horoscope.place.altitude, f, 2)
+					pickle.dump(self.horoscope.notes, f, 2)
 				self.fpathhors = dpath
 				self.fpath = fpath
 				self.dirty = False
@@ -1085,6 +1087,55 @@ class MFrame(wx.Frame):
 				dlgm.Destroy()#
 
 			self.buffer.SaveFile(fpath, wx.BITMAP_TYPE_BMP)		
+			self.fpathimgs = dpath
+
+		dlg.Destroy()#
+
+
+	def onSaveAsPNG(self, event):
+		#Because on Windows the EVT_MENU_CLOSE event is not sent in case of accelerator-keys
+		if wx.Platform == '__WXMSW__' and not self.splash:
+			self.handleStatusBar(True)
+
+		name = self.horoscope.name
+		if name == '':
+			name = mtexts.txts['Horoscope']
+
+		dlg = wx.FileDialog(
+			self,
+			mtexts.txts.get('SaveAsPNG', u'Save as PNG'),
+			'',
+			name,
+			mtexts.txts.get('PNGFiles', u'PNG Files (*.png)|*.png'),
+			wx.FD_SAVE
+		)
+
+		if os.path.isdir(self.fpathimgs):
+			dlg.SetDirectory(self.fpathimgs)
+		else:
+			dlg.SetDirectory(u'.')
+
+		if dlg.ShowModal() == wx.ID_OK:
+			dpath = dlg.GetDirectory()
+			fpath = dlg.GetPath()
+
+			if not fpath.lower().endswith(u'.png'):
+				fpath += u'.png'
+
+			if os.path.isfile(fpath):
+				dlgm = wx.MessageDialog(
+					self,
+					mtexts.txts['FileExists'],
+					mtexts.txts['Message'],
+					wx.YES_NO|wx.YES_DEFAULT|wx.ICON_QUESTION
+				)
+				if dlgm.ShowModal() == wx.ID_NO:
+					dlgm.Destroy()
+					dlg.Destroy()
+					return
+				dlgm.Destroy()
+
+			self.buffer.SaveFile(fpath, wx.BITMAP_TYPE_PNG)
 			self.fpathimgs = dpath
 
 		dlg.Destroy()#
@@ -3439,6 +3490,7 @@ class MFrame(wx.Frame):
 				# --- Options submenu headers ---
 				# --- New submenu headers ---
 				self.ID_SaveMenu            = 5006  # Horoscope > Save group
+				self.ID_SaveAsPNG           = 5007
 				self.ID_ArabicPartsOptMenu  = 5011  # Options > ArabicParts (Fortuna+Arabic Parts)
 				self.ID_PrimaryDirsOptMenu  = 5012  # Options > PrimaryDirs (Dirs+Keys+PDs in Chart)
 				self.ID_TimeLordsOptMenu    = 5013  # Options > TimeLords (Profections+Firdaria)
@@ -3482,6 +3534,7 @@ class MFrame(wx.Frame):
 				self.hsave = wx.Menu()
 				self.hsave.Append(self.ID_Save,          mtexts.menutxts['HMSave'],       mtexts.menutxts['HMSaveDoc'])
 				self.hsave.Append(self.ID_SaveAsBitmap,  mtexts.menutxts['HMSaveAsBmp'],  mtexts.menutxts['HMSaveAsBmpDoc'])
+				self.hsave.Append(self.ID_SaveAsPNG,      mtexts.menutxts.get('HMSaveAsPNG', u'Save as PNG'), mtexts.menutxts.get('HMSaveAsPNGDoc', u'Saves the horoscope as PNG'))
 				self.mhoros.Append(self.ID_SaveMenu, mtexts.txts['Save'], self.hsave)
 
 				self.mhoros.Append(self.ID_Synastry, mtexts.menutxts['HMSynastry'], mtexts.menutxts['HMSynastryDoc'])
@@ -4180,7 +4233,7 @@ class MFrame(wx.Frame):
 # Elias -  V 8.0.5
 # Roberto - V 7.4.4-804
 
-		info.Version = '9.6.3'
+		info.Version = '9.6.4'
 # ###########################################
 		info.Copyright = mtexts.txts['FreeSoft']
 		info.Description = mtexts.txts['Description']+str(astrology.swe_version())
